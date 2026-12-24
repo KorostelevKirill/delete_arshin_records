@@ -97,8 +97,12 @@
             font-family: Arial, sans-serif;
         }
 
-        .temperbtn:hover {
+        .deleteBtn:hover {
             background-color: #a00000;
+            transform: scale(1.1);
+        }
+        .xlsxbtn:hover {
+            background-color: #026902;
             transform: scale(1.1);
         }
 
@@ -111,7 +115,7 @@
             cursor: not-allowed;
         }
         .xlsxbtn{
-         background-color: green;
+         background-color: #028202;
         }
         .inputbasic{
            width: 90%;
@@ -176,6 +180,7 @@
     delete_records_button.title = 'Выполнить скрипт';
     delete_records_button.innerHTML = '🗑';
     delete_records_button.classList.add('temperbtn')
+    delete_records_button.classList.add('deleteBtn')
 
     const header = document.createElement('h5')
     header.id = 'sectionTitle'
