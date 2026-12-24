@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Delete arshin records
 // @namespace    http://tampermonkey.net/
-// @version      0.1.7
+// @version      0.1.8
 // @description  Tool for unlimited record deeltion in arshin lk
 // @author       KReal
 // @match        https://fgis.gost.ru/fundmetrology/cm/lk/calibrations/published*
@@ -197,8 +197,7 @@
 
     // обрабочтик событий на кнопках
     test_button.addEventListener('click', function () {
-        // test()
-        console.log(getGlobalIdsFromTable())
+        test()
     })
 
     delete_records_button.addEventListener('click', function () {
