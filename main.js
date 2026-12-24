@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Delete arshin records
 // @namespace    http://tampermonkey.net/
-// @version      0.1.2
+// @version      0.1.3
 // @description  Tool for unlimited record deeltion in arshin lk
 // @author       KReal
 // @match        https://fgis.gost.ru/fundmetrology/cm/lk/calibrations/published*
@@ -232,7 +232,7 @@
     //const rows = urlParams.get('rows') || ""
 
     async function getRecords() {
-        const rows = prompt('Введите количество строк для выборки данных')
+        const rows = 9999
         const url = `https://fgis.gost.ru/fundmetrology/cm/lk/api/rgsprepvriview/${orgId}?status=PUBLISHED&verificationDateBegin=${startDate || ""}&verificationDateEnd=${endDate || ""}&year=2025&sortBy=lastChanged_desc&limit=${rows}&offset=0`
         let response = await fetch(url, {
             "headers": {
@@ -296,7 +296,8 @@
             const match = inputVal.includes(record.globalId?.toString())
             return match
         })
-        if (records && records.length) console.log('Найденные номера записей:\n', records)
+        if (records && records.length) alert('Найденные номера записей:\n', records)
+        else alert('Записи не найдены')
     }
 
     async function executeMainScript() {
