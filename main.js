@@ -198,7 +198,7 @@
     // обрабочтик событий на кнопках
     test_button.addEventListener('click', function () {
         // test()
-        getGlobalIdsFromTable()
+       console.log(getGlobalIdsFromTable())
     })
 
     delete_records_button.addEventListener('click', function () {
