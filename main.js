@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Delete arshin records
 // @namespace    http://tampermonkey.net/
-// @version      0.1.9
+// @version      0.1.10
 // @description  Tool for unlimited record deletion in arshin lk
 // @author       KReal
 // @match        https://fgis.gost.ru/fundmetrology/cm/lk/calibrations/published*
@@ -244,7 +244,8 @@
 
     async function getRecords() {
         const rows = 9999
-        const url = `https://fgis.gost.ru/fundmetrology/cm/lk/api/rgsprepvriview/${orgId}?status=PUBLISHED&verificationDateBegin=${startDate || ""}&verificationDateEnd=${endDate || ""}&year=2025&sortBy=lastChanged_desc&limit=${rows}&offset=0`
+        const year = 2026
+        const url = `https://fgis.gost.ru/fundmetrology/cm/lk/api/rgsprepvriview/${orgId}?status=PUBLISHED&verificationDateBegin=${startDate || ""}&verificationDateEnd=${endDate || ""}&year=${year}&sortBy=lastChanged_desc&limit=${rows}&offset=0`
         let response = await fetch(url, {
             "headers": {
                 "accept": "application/json, text/plain, */*",
