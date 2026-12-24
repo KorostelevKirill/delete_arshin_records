@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Delete arshin records
 // @namespace    http://tampermonkey.net/
-// @version      0.1
+// @version      0.1.1
 // @description  Tool for unlimited record deeltion in arshin lk
 // @author       KReal
 // @match        https://fgis.gost.ru/fundmetrology/cm/lk/calibrations/published*
@@ -11,7 +11,7 @@
 // @grant        GM_xmlhttpRequest
 // ==/UserScript==
 
-(async function() {
+(async function () {
     'use strict';
 
     let authToken
@@ -32,11 +32,11 @@
                 // Все заголовки ответа
                 const headers = this.getAllResponseHeaders();
 
-                
+
                 //  console.log('Response headers:', headers);
 
                 // Получение конкретного заголовка
-               const auth = this.getResponseHeader('authorization')
+                const auth = this.getResponseHeader('authorization')
                 if (auth) authToken = auth
             });
 
@@ -54,7 +54,7 @@
             z-index: 10000;
             width: 370px;
             height: 250px;
-            border-radius: 5%;
+            border-radius: .25rem;
             background-color: white;
             color: white;
             border: none;
@@ -84,9 +84,9 @@
 
     }
         .temperbtn {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
+            width: 6rem;
+            height: 3rem;
+            border-radius: .25rem;
             background-color: #ce0000;
             color: white;
             border: none;
@@ -167,14 +167,14 @@
     const record_num_input = document.createElement('input');
     record_num_input.type = 'text'
     record_num_input.id = 'recordNumInput'
-    record_num_input.placeholder='Номера записей ч/з пробел'
+    record_num_input.placeholder = 'Номера записей ч/з пробел'
     record_num_input.classList.add('inputbasic')
 
 
     const delete_records_button = document.createElement('button');
-    delete_records_button.id = 'floatingButton';
+    delete_records_button.id = 'deleteButton';
     delete_records_button.title = 'Выполнить скрипт';
-    delete_records_button.innerHTML = '✖';
+    delete_records_button.innerHTML = '🗑';
     delete_records_button.classList.add('temperbtn')
 
     const header = document.createElement('h5')
@@ -191,11 +191,11 @@
     // Подключение интерфейса
 
     // обрабочтик событий на кнопках
-    test_button.addEventListener('click', function() {
+    test_button.addEventListener('click', function () {
         test()
     })
 
-    delete_records_button.addEventListener('click', function() {
+    delete_records_button.addEventListener('click', function () {
         try {
             // Добавляем класс loading на время выполнения
             delete_records_button.classList.add('loading');
@@ -226,7 +226,7 @@
     const DELAY_BETWEEN_REQUESTS = 500
     //const rows = urlParams.get('rows') || ""
 
-    async function getRecords(){
+    async function getRecords() {
         const rows = prompt('Введите количество строк для выборки данных')
         const url = `https://fgis.gost.ru/fundmetrology/cm/lk/api/rgsprepvriview/${orgId}?status=PUBLISHED&verificationDateBegin=${startDate || ""}&verificationDateEnd=${endDate || ""}&year=2025&sortBy=lastChanged_desc&limit=${rows}&offset=0`
         let response = await fetch(url, {
@@ -246,7 +246,7 @@
         return response.rgsPrepVriViews
     }
 
-    async function deleteRecord(recordId, reason, orgId){
+    async function deleteRecord(recordId, reason, orgId) {
         try {
             const res = await fetch(`https://fgis.gost.ru/fundmetrology/cm/lk/api/rgsprepvri/${orgId}/${recordId}`, {
                 "headers": {
@@ -265,14 +265,14 @@
                 "credentials": "include"
 
             });
-            if (res.status!="MARKED_FOR_DELETION"){
+            if (res.status != "MARKED_FOR_DELETION") {
                 let error = new Error('Ошибка при удалении записи')
                 error.status = res.status
                 error.recordId = recordId
             }
             return res
         }
-        catch(error) {
+        catch (error) {
             throw error
         }
 
@@ -295,7 +295,7 @@
     }
 
     async function executeMainScript() {
-        try{
+        try {
             let records = await getRecords()
             if (!records || !records.length) throw new Error('Не удалось получить опубликованные записи')
 
@@ -306,7 +306,7 @@
             if (!inputVal || !inputVal.length) throw new Error('Не удалось обработать введенные номера записей')
             records = records.filter(record => inputVal.includes(record.globalId?.toString()))
             if (!confirm(`Введено номеров записей: ${inputVal.length}. Найдено совпадений: ${records.length}. Удалить ${records.length} записей?`)) return
-            for await(const record of records){
+            for await (const record of records) {
                 const deleteResult = deleteRecord(record.id, reason, orgId)
                 if (deleteResult.status == "MARKED_FOR_DELETION") console.log(`Запись ${record.globalId} помечена на удаление`)
                 await new Promise(resolve => setTimeout(resolve, DELAY_BETWEEN_REQUESTS));
@@ -315,7 +315,7 @@
             alert('Скрипт выполнен успешно')
 
         }
-        catch(error){
+        catch (error) {
             console.error(error)
         }
 
