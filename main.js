@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Delete arshin records
 // @namespace    http://tampermonkey.net/
-// @version      0.1.10
+// @version      0.1.11
 // @description  Tool for unlimited record deletion in arshin lk
 // @author       KReal
 // @match        https://fgis.gost.ru/fundmetrology/cm/lk/calibrations/published*
@@ -225,9 +225,7 @@
     // обрабочтик событий на кнопках
 
     const orgId = '1025'
-    const urlParams = new URLSearchParams(window.location.search)
-    const startDate = urlParams.get('verificationDateBegin')
-    const endDate = urlParams.get('verificationDateEnd')
+
     const DELAY_BETWEEN_REQUESTS = 500
     //const rows = urlParams.get('rows') || ""
 
@@ -245,6 +243,9 @@
     async function getRecords() {
         const rows = 9999
         const year = 2026
+        const urlParams = new URLSearchParams(window.location.search)
+        const startDate = urlParams.get('verificationDateBegin')
+        const endDate = urlParams.get('verificationDateEnd')
         const url = `https://fgis.gost.ru/fundmetrology/cm/lk/api/rgsprepvriview/${orgId}?status=PUBLISHED&verificationDateBegin=${startDate || ""}&verificationDateEnd=${endDate || ""}&year=${year}&sortBy=lastChanged_desc&limit=${rows}&offset=0`
         let response = await fetch(url, {
             "headers": {
@@ -301,8 +302,11 @@
         const reason = document.getElementById('deleteReasonInput').value
         if (!reason) throw new Error('Не указана причина удаления')
         const selectedCertNums = getGlobalIdsFromTable()
-        records = records.filter(record => selectedCertNums.join(' ').includes(record.globalId?.toString()))
-        if (records && records.length) alert('Найденные номера записей:\n', records)
+        const foundRecords = records.filter(record => selectedCertNums.join(' ').includes(record.globalId?.toString()))
+        if (foundRecords && foundRecords.length) {
+            alert('Найденные номера записей:\n', foundRecords)
+            console.log('Найденные номера записей:\n', foundRecords)
+        }
         else alert('Записи не найдены')
     }
 
