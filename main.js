@@ -2,7 +2,7 @@
 // @name         Delete arshin records
 // @namespace    http://tampermonkey.net/
 // @version      0.1.9
-// @description  Tool for unlimited record deeltion in arshin lk
+// @description  Tool for unlimited record deletion in arshin lk
 // @author       KReal
 // @match        https://fgis.gost.ru/fundmetrology/cm/lk/calibrations/published*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=gost.ru
