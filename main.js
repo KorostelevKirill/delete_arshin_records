@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Delete arshin records
 // @namespace    http://tampermonkey.net/
-// @version      0.1.5
+// @version      0.1.6
 // @description  Tool for unlimited record deeltion in arshin lk
 // @author       KReal
 // @match        https://fgis.gost.ru/fundmetrology/cm/lk/calibrations/published*
@@ -231,6 +231,7 @@
     const endDate = urlParams.get('verificationDateEnd')
     const DELAY_BETWEEN_REQUESTS = 500
     //const rows = urlParams.get('rows') || ""
+
     function getGlobalIdsFromTable() {
         const selector = 'table tbody tr.selected'
         const selectedRows = document.querySelectorAll(selector)
