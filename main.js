@@ -6,7 +6,9 @@
 // @author       KReal
 // @match        https://fgis.gost.ru/fundmetrology/cm/lk/calibrations/published*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=gost.ru
-// @grant        none
+// @updateURL    https://raw.githubusercontent.com/KorostelevKirill/delete_arshin_records/refs/heads/main/main.js
+// @downloadURL  https://raw.githubusercontent.com/KorostelevKirill/delete_arshin_records/refs/heads/main/main.js
+// @grant        GM_xmlhttpRequest
 // ==/UserScript==
 
 (async function() {
