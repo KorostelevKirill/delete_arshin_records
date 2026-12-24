@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Delete arshin records
 // @namespace    http://tampermonkey.net/
-// @version      0.1.8
+// @version      0.1.9
 // @description  Tool for unlimited record deeltion in arshin lk
 // @author       KReal
 // @match        https://fgis.gost.ru/fundmetrology/cm/lk/calibrations/published*
@@ -299,6 +299,7 @@
         console.log(records)
         const reason = document.getElementById('deleteReasonInput').value
         if (!reason) throw new Error('Не указана причина удаления')
+        const selectedCertNums = getGlobalIdsFromTable()
         records = records.filter(record => selectedCertNums.join(' ').includes(record.globalId?.toString()))
         if (records && records.length) alert('Найденные номера записей:\n', records)
         else alert('Записи не найдены')
