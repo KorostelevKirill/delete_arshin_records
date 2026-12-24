@@ -198,7 +198,7 @@
     // обрабочтик событий на кнопках
     test_button.addEventListener('click', function () {
         // test()
-       console.log(getGlobalIdsFromTable())
+        console.log(getGlobalIdsFromTable())
     })
 
     delete_records_button.addEventListener('click', function () {
@@ -234,7 +234,12 @@
     function getGlobalIdsFromTable() {
         const selector = 'table tbody tr.selected'
         const selectedRows = document.querySelectorAll(selector)
-        return selectedRows.map(row => row.childNodes[row.childElementCount].innerText)
+        let certNums = []
+        for (const row of selectedRows) {
+            const certNum = row.childNodes[row.childElementCount].innerText
+            certNums.push(certNum)
+        }
+        return certNums
     }
 
     async function getRecords() {
