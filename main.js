@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Delete arshin records
 // @namespace    http://tampermonkey.net/
-// @version      0.1.3
+// @version      0.1.4
 // @description  Tool for unlimited record deeltion in arshin lk
 // @author       KReal
 // @match        https://fgis.gost.ru/fundmetrology/cm/lk/calibrations/published*
@@ -197,7 +197,8 @@
 
     // обрабочтик событий на кнопках
     test_button.addEventListener('click', function () {
-        test()
+        // test()
+        getGlobalIdsFromTable()
     })
 
     delete_records_button.addEventListener('click', function () {
@@ -230,6 +231,11 @@
     const endDate = urlParams.get('verificationDateEnd')
     const DELAY_BETWEEN_REQUESTS = 500
     //const rows = urlParams.get('rows') || ""
+    function getGlobalIdsFromTable() {
+        const selector = 'table tbody tr.selected'
+        const selectedRows = document.querySelectorAll(selector)
+        return selectedRows.map(row => row.childNodes[row.childElementCount].innerText)
+    }
 
     async function getRecords() {
         const rows = 9999
@@ -292,10 +298,7 @@
         let inputVal = document.getElementById('recordNumInput').value.split(' ')
         console.log(inputVal)
         if (!inputVal || !inputVal.length) throw new Error('Не удалось обработать введенные номера записей')
-        records = records.filter(record => {
-            const match = inputVal.includes(record.globalId?.toString())
-            return match
-        })
+        records = records.filter(record => inputVal.includes(record.globalId?.toString()))
         if (records && records.length) alert('Найденные номера записей:\n', records)
         else alert('Записи не найдены')
     }
